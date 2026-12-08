@@ -1,0 +1,22 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: make-check
+        name: full check before push
+        entry: uv run python -c "import subprocess, sys; [subprocess.check_call(c) for c in (['ruff', 'check', '.'], ['ruff', 'format', '--check', '.'], [sys.executable, '-m', 'mypy'], [sys.executable, '-m', 'pytest'])]"
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+

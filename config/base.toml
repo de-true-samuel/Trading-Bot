@@ -1,0 +1,71 @@
+# Base configuration implementing the locked specification in docs/SPECIFICATION.md.
+# Secrets (API keys, webhook URLs, bot tokens) MUST NEVER be placed in TOML files;
+# provide them via environment variables or a gitignored .env file.
+
+mode = "shadow"
+
+[exchange]
+name = "bybit"
+market_type = "spot"
+quote_currency = "USDT"
+universe = ["BTC/USDT", "ETH/USDT"]
+metadata_refresh_hours = 24
+stablecoin_depeg_max_pct = "0.02"
+
+[strategy]
+timeframe = "4h"
+bar_close_grace_seconds = 5
+warmup_bars = 250
+donchian_entry_period = 20
+donchian_exit_period = 10
+ema_fast_period = 50
+ema_slow_period = 200
+atr_period = 14
+stop_cooldown_bars = 3
+
+[risk]
+risk_per_trade_pct = "0.01"
+atr_initial_stop_mult = "2.5"
+atr_trailing_stop_mult = "3.0"
+max_position_notional_pct = "0.50"
+max_total_deployed_pct = "0.95"
+min_cash_buffer_pct = "0.05"
+max_concurrent_positions = 2
+daily_loss_limit_pct = "0.03"
+max_drawdown_pct = "0.15"
+max_consecutive_rejections = 5
+max_spread_pct = "0.003"
+max_price_deviation_pct = "0.015"
+min_cost_safety_mult = "1.05"
+
+[execution]
+limit_collar_pct = "0.002"
+emergency_collar_pct = "0.005"
+order_ttl_seconds = 15
+order_poll_interval_seconds = 2
+entry_freshness_minutes = 15
+backtest_fee_bps = "10"
+backtest_slippage_bps = "5"
+enable_exchange_hard_stop = false
+hard_stop_risk_mult = "2.0"
+hard_stop_limit_collar_pct = "0.01"
+
+[storage]
+raw_data_dir = "data/raw"
+curated_data_dir = "data/curated"
+runs_dir = "runs"
+db_path = "runs/tradingbot.sqlite"
+log_file = "logs/bot.jsonl"
+lock_file = "runs/bot.lock"
+
+[observability]
+log_level = "INFO"
+log_json = true
+log_retention_days = 14
+heartbeat_interval_seconds = 60
+alert_timeout_seconds = 5
+
+[backtest]
+initial_equity_usdt = "10000"
+fill_on = "next_open"
+data_source = "bybit"

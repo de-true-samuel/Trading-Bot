@@ -1,0 +1,11 @@
+mode = "backtest"
+
+[backtest]
+data_source = "binance"
+
+[storage]
+db_path = "runs/backtest.sqlite"
+log_file = "logs/backtest.jsonl"
+
+[observability]
+log_json = false

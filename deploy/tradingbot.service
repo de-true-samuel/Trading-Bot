@@ -1,0 +1,36 @@
+[Unit]
+Description=TradingBot Spot Trend-Following Daemon (Live)
+Documentation=file:///opt/tradingbot/docs/RUNBOOKS.md
+After=network-online.target time-sync.target
+Wants=network-online.target time-sync.target
+
+[Service]
+Type=simple
+User=tradingbot
+Group=tradingbot
+WorkingDirectory=/opt/tradingbot
+EnvironmentFile=/opt/tradingbot/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/opt/tradingbot/.venv/bin/bot config-check --config /opt/tradingbot/config/live.toml
+ExecStart=/opt/tradingbot/.venv/bin/bot run --mode live --config /opt/tradingbot/config/live.toml
+Restart=on-failure
+RestartSec=10
+StartLimitIntervalSec=300
+StartLimitBurst=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+LimitNOFILE=65536
+
+# Security hardening (dedicated non-root service user)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/tradingbot/runs /opt/tradingbot/logs /opt/tradingbot/data
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tradingbot
+
+[Install]
+WantedBy=multi-user.target

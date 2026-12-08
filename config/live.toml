@@ -1,0 +1,9 @@
+mode = "live"
+
+[execution]
+enable_exchange_hard_stop = true
+
+[storage]
+db_path = "runs/live.sqlite"
+log_file = "logs/live.jsonl"
+lock_file = "runs/live.lock"

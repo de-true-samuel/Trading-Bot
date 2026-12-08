@@ -1,0 +1,6 @@
+mode = "shadow"
+
+[storage]
+db_path = "runs/shadow.sqlite"
+log_file = "logs/shadow.jsonl"
+lock_file = "runs/shadow.lock"

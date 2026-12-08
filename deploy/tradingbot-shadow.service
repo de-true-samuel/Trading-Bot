@@ -1,0 +1,35 @@
+[Unit]
+Description=TradingBot Spot Trend-Following Daemon (Shadow Burn-In)
+Documentation=file:///opt/tradingbot/docs/RUNBOOKS.md
+After=network-online.target time-sync.target
+Wants=network-online.target time-sync.target
+
+[Service]
+Type=simple
+User=tradingbot
+Group=tradingbot
+WorkingDirectory=/opt/tradingbot
+EnvironmentFile=/opt/tradingbot/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/opt/tradingbot/.venv/bin/bot config-check --config /opt/tradingbot/config/shadow.toml
+ExecStart=/opt/tradingbot/.venv/bin/bot run --mode shadow --config /opt/tradingbot/config/shadow.toml
+Restart=on-failure
+RestartSec=10
+StartLimitIntervalSec=300
+StartLimitBurst=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/tradingbot/runs /opt/tradingbot/logs /opt/tradingbot/data
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tradingbot-shadow
+
+[Install]
+WantedBy=multi-user.target
